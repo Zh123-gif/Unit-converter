@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline Unit Converter</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <h1>Unit Converter</h1>
+
+    <div class="converter-box">
+        <label>Category:</label>
+        <select id="category" onchange="updateUnits()">
+            <option value="length">Length</option>
+            <option value="mass">Mass</option>
+            <option value="temperature">Temperature</option>
+        </select>
+
+        <div class="row">
+            <input type="number" id="inputValue" placeholder="Enter value" oninput="convert()">
+
+            <select id="fromUnit" onchange="convert()"></select>
+        </div>
+
+        <div class="row">
+            <input type="text" id="outputValue" disabled>
+
+            <select id="toUnit" onchange="convert()"></select>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+
+    <!-- Register service worker -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("sw.js");
+        }
+    </script>
+</body>
+</html>
+
